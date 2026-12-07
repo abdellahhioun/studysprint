@@ -16,6 +16,17 @@ const MIGRATIONS: readonly string[] = [
      key   TEXT PRIMARY KEY,
      value TEXT NOT NULL
    );`,
+  `CREATE TABLE tasks (
+     id         INTEGER PRIMARY KEY AUTOINCREMENT,
+     title      TEXT    NOT NULL,
+     subject    TEXT    NOT NULL,
+     due_date   TEXT,
+     done       INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1)),
+     created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+     updated_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+   );
+   CREATE INDEX idx_tasks_due_date ON tasks (due_date);
+   CREATE INDEX idx_tasks_done ON tasks (done);`,
 ]
 
 function runMigrations(db: Db): void {

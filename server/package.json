@@ -8,8 +8,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "TZ=Europe/Paris vitest run",
+    "test:watch": "TZ=Europe/Paris vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

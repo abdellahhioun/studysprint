@@ -8,13 +8,34 @@ Node/Express API backed by SQLite.
 ```
 studysprint/
   client/            React 19 + Vite + TypeScript SPA
-    src/             components, pages, api client
+    src/api.ts       typed fetch wrapper around /api
+    src/pages/       TasksPage
+    src/components/  TaskItem, StatusBadge
+    src/lib/dates.ts calendar-day helpers (todayIso, taskStatus, formatDueDate)
   server/            Express 5 API (ESM, TypeScript)
-    src/routes/      HTTP layer (parsing + status codes only)
-    src/services/    business rules, no Express types
+    src/app.ts       express app factory, mounted on /api
+    src/tasks.ts     tasks router + SQL + validation
+    src/httpError.ts HttpError + JSON error middleware
     src/db.ts        SQLite connection + ordered migrations
     tests/           Vitest + Supertest API tests
 ```
+
+## API
+
+All routes are under `/api` and speak camelCase JSON.
+
+| Method | Path | Body | Result |
+| --- | --- | --- | --- |
+| GET | `/api/health` | – | `{ status: "ok" }` |
+| GET | `/api/tasks` | – | `{ tasks: Task[] }`, filters `?done=true\|false`, `?subject=` |
+| POST | `/api/tasks` | `{ title, subject, dueDate? }` | `201 { task }` |
+| GET | `/api/tasks/:id` | – | `{ task }` |
+| PATCH | `/api/tasks/:id` | any subset of `{ title, subject, dueDate, done }` | `{ task }` |
+| DELETE | `/api/tasks/:id` | – | `204` |
+
+A task is `{ id, title, subject, dueDate, done, status, createdAt, updatedAt }`.
+`status` is derived per request: `overdue | today | upcoming | done | none`.
+Errors are `{ error: string }` with `400`, `404` or `500`.
 
 ## Commands
 
@@ -58,7 +79,8 @@ count, so an existing database file upgrades itself on boot.
 - API JSON is camelCase on the wire, snake_case in SQL.
 - Dates that represent a calendar day (e.g. a due date) are stored and sent as
   `YYYY-MM-DD` strings, never as a UTC timestamp. Compare calendar days, not
-  instants — see `server/src/services/dateRange.ts` and `client/src/lib/dates.ts`.
+  instants — see `server/src/tasks.ts` and `client/src/lib/dates.ts`.
+- Server tests pin `TZ=Europe/Paris` (see the `test` script) because status
+  depends on the local calendar day.
 - Errors return `{ "error": "message" }` with 400 (bad input) or 404 (missing).
-- Service functions take a `Db` handle as their first argument; routes never
-  touch SQL directly.
+- Routes validate input and return status codes; keep SQL out of React components.
