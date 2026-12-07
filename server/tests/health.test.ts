@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.js'
-import { createDatabase, type Db } from '../src/db.js'
+import { createDatabase, type Db } from '../src/db/index.js'
 
 describe('GET /api/health', () => {
   let db: Db

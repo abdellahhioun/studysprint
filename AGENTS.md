@@ -11,12 +11,13 @@ studysprint/
     src/api.ts       typed fetch wrapper around /api
     src/pages/       TasksPage
     src/components/  TaskItem, StatusBadge
-    src/lib/dates.ts calendar-day helpers (todayIso, taskStatus, formatDueDate)
+    src/lib/dates.ts calendar-day helpers (todayIso, formatDueDate)
   server/            Express 5 API (ESM, TypeScript)
     src/app.ts       express app factory, mounted on /api
-    src/tasks.ts     tasks router + SQL + validation
+    src/routes/      HTTP layer: query/body parsing, status codes
+    src/services/    business rules (validation, status, Open-Meteo client)
+    src/db/          connection + migrations + SQL repository
     src/httpError.ts HttpError + JSON error middleware
-    src/db.ts        SQLite connection + ordered migrations
     tests/           Vitest + Supertest API tests
 ```
 
@@ -84,4 +85,6 @@ count, so an existing database file upgrades itself on boot.
 - Server tests pin `TZ=Europe/Paris` (see the `test` script) because status
   depends on the local calendar day.
 - Errors return `{ "error": "message" }` with 400 (bad input) or 404 (missing).
-- Routes validate input and return status codes; keep SQL out of React components.
+- Routes parse HTTP and pick status codes, services own the rules, and only
+  `server/src/db/` touches SQL. Service functions take a `Db` handle as their
+  first argument.

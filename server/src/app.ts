@@ -1,9 +1,9 @@
 import cors from 'cors'
 import express from 'express'
-import type { Db } from './db.js'
+import type { Db } from './db/index.js'
 import { errorHandler, notFoundHandler } from './httpError.js'
-import { createTasksRouter } from './tasks.js'
-import { createWeatherRouter } from './weather.js'
+import { createTasksRouter } from './routes/tasksRoutes.js'
+import { createWeatherRouter } from './routes/weatherRoutes.js'
 
 export function createApp(db: Db): express.Express {
   const app = express()

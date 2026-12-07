@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Task } from '../api'
-import { formatDueDate, taskStatus } from '../lib/dates'
+import { formatDueDate } from '../lib/dates'
 import { StatusBadge } from './StatusBadge'
 
 export interface TaskDraft {
@@ -89,7 +89,8 @@ export function TaskItem({ task, onToggle, onDelete, onSave }: TaskItemProps) {
     )
   }
 
-  const status = taskStatus(task.dueDate, task.done)
+  // The API owns the status rule; the card only renders what it returns.
+  const status = task.status
 
   return (
     <li className={`task${task.done ? ' task--done' : ''}`}>

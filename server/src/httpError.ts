@@ -26,6 +26,13 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return
   }
 
+  // body-parser and friends attach a status (413 payload too large, 415 …).
+  const status = (err as { status?: unknown }).status
+  if (typeof status === 'number' && status >= 400 && status < 500) {
+    res.status(status).json({ error: err instanceof Error ? err.message : 'Bad request' })
+    return
+  }
+
   console.error(err)
   res.status(500).json({ error: 'Internal server error' })
 }

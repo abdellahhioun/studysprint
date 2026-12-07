@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { taskStatus } from '../src/tasks.js'
+import { taskStatus } from '../src/services/tasksService.js'
 
 /**
  * Tests run with TZ=Europe/Paris (see the `test` script). Paris is UTC+1 in

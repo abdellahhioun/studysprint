@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from '../src/app.js'
-import { createDatabase, type Db } from '../src/db.js'
+import { createDatabase, type Db } from '../src/db/index.js'
 
 /** Trimmed copy of a real response from api.open-meteo.com/v1/forecast. */
 const openMeteoResponse = {

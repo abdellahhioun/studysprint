@@ -1,5 +1,4 @@
-import { Router } from 'express'
-import { HttpError } from './httpError.js'
+import { HttpError } from '../httpError.js'
 
 /**
  * Weather Forecast API from Open-Meteo (https://open-meteo.com/en/docs).
@@ -129,14 +128,4 @@ export async function fetchMarseilleWeather(fetchImpl: FetchLike = fetch): Promi
   }
 
   return parseWeather((await response.json()) as OpenMeteoPayload)
-}
-
-export function createWeatherRouter(fetchImpl: FetchLike = fetch): Router {
-  const router = Router()
-
-  router.get('/', async (_req, res) => {
-    res.json({ weather: await fetchMarseilleWeather(fetchImpl) })
-  })
-
-  return router
 }

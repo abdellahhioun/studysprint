@@ -1,4 +1,8 @@
-import type { TaskStatus } from '../api'
+/**
+ * Calendar-day helpers for the task UI. The overdue/today/upcoming rule lives
+ * on the API only (`server/src/services/tasksService.ts`) — the client renders
+ * the `status` field it receives, so there is a single source of truth.
+ */
 
 /** Calendar day of `now` in the browser's timezone, as YYYY-MM-DD. */
 export function todayIso(now: Date = new Date()): string {
@@ -6,24 +10,6 @@ export function todayIso(now: Date = new Date()): string {
   const month = String(now.getMonth() + 1).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
-}
-
-/**
- * Mirror of the API's status rule so the badge stays correct while the page is
- * open. Compare local calendar days: parsing a due date as an instant puts it
- * at UTC midnight, which is 01:00 in Paris and marked today's tasks overdue.
- */
-export function taskStatus(
-  dueDate: string | null,
-  done: boolean,
-  now: Date = new Date(),
-): TaskStatus {
-  if (done) return 'done'
-  if (!dueDate) return 'none'
-
-  const today = todayIso(now)
-  if (dueDate === today) return 'today'
-  return dueDate < today ? 'overdue' : 'upcoming'
 }
 
 /** Short human label for a due date, e.g. "Today", "Tomorrow", "12 Mar". */

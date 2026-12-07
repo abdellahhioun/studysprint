@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from '../src/app.js'
-import { createDatabase, type Db } from '../src/db.js'
+import { createDatabase, type Db } from '../src/db/index.js'
 
 describe('/api/tasks', () => {
   let db: Db
@@ -247,6 +247,22 @@ describe('/api/tasks', () => {
       const response = await request(app).get('/api/tasks/1234')
 
       expect(response.status).toBe(404)
+    })
+
+    it('rejects a non-numeric id with 400 instead of 404 NaN', async () => {
+      const response = await request(app).get('/api/tasks/abc')
+
+      expect(response.status).toBe(400)
+      expect(response.body.error).toBe('id must be a positive integer')
+    })
+  })
+
+  describe('query validation', () => {
+    it('rejects an unknown done filter value', async () => {
+      const response = await request(app).get('/api/tasks?done=yes')
+
+      expect(response.status).toBe(400)
+      expect(response.body.error).toBe('done must be "true" or "false"')
     })
   })
 })
