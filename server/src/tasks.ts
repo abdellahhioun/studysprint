@@ -38,19 +38,18 @@ export function localDay(now: Date): string {
 }
 
 /**
- * Anchor a calendar day at noon UTC, so the due moment falls inside the same
- * day for every timezone from UTC-11 to UTC+11.
+ * Status is a pure calendar-day question: a task is overdue only once the whole
+ * local due day has passed. Never compare a due *date* against a *timestamp* —
+ * `new Date('2026-01-15')` is UTC midnight, which is already 01:00 in Paris and
+ * made today's tasks look overdue from the early morning onwards.
  */
-function dueInstant(dueDate: string): number {
-  return Date.parse(`${dueDate}T12:00:00Z`)
-}
-
 export function taskStatus(dueDate: string | null, done: boolean, now = new Date()): TaskStatus {
   if (done) return 'done'
   if (!dueDate) return 'none'
-  if (now.getTime() > dueInstant(dueDate)) return 'overdue'
-  if (dueDate === localDay(now)) return 'today'
-  return 'upcoming'
+
+  const today = localDay(now)
+  if (dueDate === today) return 'today'
+  return dueDate < today ? 'overdue' : 'upcoming'
 }
 
 function toTask(row: TaskRow, now: Date): Task {

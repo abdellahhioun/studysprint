@@ -134,6 +134,20 @@ describe('/api/tasks', () => {
 
       expect(byTitle).toEqual({ Past: 'overdue', Today: 'today', Future: 'upcoming' })
     })
+
+    it('keeps a task due today as "today" after 13:00 local time (regression)', async () => {
+      // Paris is UTC+1 in January, so 12:30Z is 13:30 local on the same calendar day.
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date('2026-01-15T12:30:00Z'))
+
+      await request(app)
+        .post('/api/tasks')
+        .send(newTask({ title: 'Due today', dueDate: '2026-01-15' }))
+
+      const response = await request(app).get('/api/tasks')
+
+      expect(response.body.tasks[0].status).toBe('today')
+    })
   })
 
   describe('PATCH /api/tasks/:id', () => {

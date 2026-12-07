@@ -10,8 +10,8 @@ export function todayIso(now: Date = new Date()): string {
 
 /**
  * Mirror of the API's status rule so the badge stays correct while the page is
- * open. Anchor the due day at noon UTC so it cannot slip to the previous or
- * next day when parsed.
+ * open. Compare local calendar days: parsing a due date as an instant puts it
+ * at UTC midnight, which is 01:00 in Paris and marked today's tasks overdue.
  */
 export function taskStatus(
   dueDate: string | null,
@@ -20,9 +20,10 @@ export function taskStatus(
 ): TaskStatus {
   if (done) return 'done'
   if (!dueDate) return 'none'
-  if (now.getTime() > Date.parse(`${dueDate}T12:00:00Z`)) return 'overdue'
-  if (dueDate === todayIso(now)) return 'today'
-  return 'upcoming'
+
+  const today = todayIso(now)
+  if (dueDate === today) return 'today'
+  return dueDate < today ? 'overdue' : 'upcoming'
 }
 
 /** Short human label for a due date, e.g. "Today", "Tomorrow", "12 Mar". */
