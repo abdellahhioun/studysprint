@@ -68,3 +68,22 @@ export async function updateTask(id: number, patch: TaskPatch): Promise<Task> {
 export async function deleteTask(id: number): Promise<void> {
   await request<void>(`/api/tasks/${id}`, { method: 'DELETE' })
 }
+
+export interface Weather {
+  temperature: number
+  feelsLike: number | null
+  windSpeed: number
+  humidity: number
+  weatherCode: number
+  description: string
+  minTemperature: number
+  maxTemperature: number
+  observedAt: string
+  timezone: string
+}
+
+/** Today's weather for Marseille, proxied by the API from Open-Meteo. */
+export async function getWeather(): Promise<Weather> {
+  const data = await request<{ weather: Weather }>('/api/weather')
+  return data.weather
+}

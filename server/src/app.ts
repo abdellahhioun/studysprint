@@ -3,6 +3,7 @@ import express from 'express'
 import type { Db } from './db.js'
 import { errorHandler, notFoundHandler } from './httpError.js'
 import { createTasksRouter } from './tasks.js'
+import { createWeatherRouter } from './weather.js'
 
 export function createApp(db: Db): express.Express {
   const app = express()
@@ -16,6 +17,7 @@ export function createApp(db: Db): express.Express {
   })
 
   app.use('/api/tasks', createTasksRouter(db))
+  app.use('/api/weather', createWeatherRouter())
 
   app.use(notFoundHandler)
   app.use(errorHandler)

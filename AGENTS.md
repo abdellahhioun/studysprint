@@ -27,6 +27,7 @@ All routes are under `/api` and speak camelCase JSON.
 | Method | Path | Body | Result |
 | --- | --- | --- | --- |
 | GET | `/api/health` | – | `{ status: "ok" }` |
+| GET | `/api/weather` | – | `{ weather }` for Marseille, proxied from Open-Meteo |
 | GET | `/api/tasks` | – | `{ tasks: Task[] }`, filters `?done=true\|false`, `?subject=` |
 | POST | `/api/tasks` | `{ title, subject, dueDate? }` | `201 { task }` |
 | GET | `/api/tasks/:id` | – | `{ task }` |

@@ -105,13 +105,10 @@ export default function TasksPage() {
   }
 
   return (
-    <main className="page">
-      <header className="page__header">
-        <h1>StudySprint</h1>
-        <p className="page__tagline">
-          {open.length} open {open.length === 1 ? 'task' : 'tasks'} · {done.length} done
-        </p>
-      </header>
+    <>
+      <p className="page__summary">
+        {open.length} open {open.length === 1 ? 'task' : 'tasks'} · {done.length} done
+      </p>
 
       <form className="card task-form" onSubmit={handleCreate}>
         <div className="field">
@@ -204,6 +201,6 @@ export default function TasksPage() {
           </section>
         </div>
       )}
-    </main>
+    </>
   )
 }

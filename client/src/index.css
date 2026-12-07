@@ -54,8 +54,56 @@ h2 {
 
 .page__header {
   display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page__title {
+  display: flex;
   flex-direction: column;
   gap: 0.25rem;
+}
+
+.page__summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.weather {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1d2536, var(--surface));
+  min-width: 11rem;
+}
+
+.weather__place {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.weather__now {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.weather__status {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
 }
 
 .page__tagline {
